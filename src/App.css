@@ -1,4 +1,4 @@
-.container {
+/* .container {
     width: 90%;
     max-width: 1100px;
     margin: 40px auto;
@@ -72,4 +72,723 @@ th {
     color: red;
     margin-top: 15px;
     overflow-wrap: anywhere;
+} */
+
+
+
+/* ---------- Global dashboard layout ---------- */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: #f5f7fb;
+    color: #1e293b;
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    min-height: 100vh;
+    background: #172554;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #6366f1;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.brand-light {
+    color: #a5b4fc;
+}
+
+.sidebar-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 15px;
+}
+
+.nav-item {
+    padding: 14px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.nav-item.active {
+    background: #3730a3;
+    color: white;
+}
+
+.nav-icon {
+    font-size: 19px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #818cf8;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.sidebar-footer strong,
+.sidebar-footer small {
+    display: block;
+}
+
+.sidebar-footer strong {
+    font-size: 13px;
+}
+
+.sidebar-footer small {
+    color: #a5b4fc;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ---------- Main content ---------- */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.welcome-text {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 0 6px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin: 0;
+    color: #172554;
+}
+
+.admin-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* ---------- Page introduction ---------- */
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0 22px;
+}
+
+.page-intro h2 {
+    font-size: 22px;
+    color: #172554;
+    margin: 0 0 7px;
+}
+
+.page-intro p,
+.section-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.refresh-btn {
+    background: white;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+
+/* ---------- Summary cards ---------- */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e9edf5;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.blue-icon {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.purple-icon {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.green-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0 0 7px;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin: 0 0 5px;
+    color: #172554;
+}
+
+.stat-card small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* ---------- Content cards ---------- */
+
+.content-card {
+    background: white;
+    border: 1px solid #e9edf5;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 23px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    color: #172554;
+    margin: 0 0 7px;
+}
+
+.section-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 9px;
+    font-size: 23px;
+}
+
+/* ---------- Student form ---------- */
+
+.student-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.input-group label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dbe2ea;
+    background: #fafbfe;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #6366f1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.primary-btn,
+.secondary-btn,
+.edit-btn,
+.delete-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #4f46e5;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #4338ca;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* ---------- Student table ---------- */
+
+.table-card {
+    overflow: hidden;
+}
+
+.record-count {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.student-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.student-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.student-table td {
+    padding: 15px 12px;
+    font-size: 12px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.student-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.student-id {
+    color: #6366f1 !important;
+    font-weight: 600;
+}
+
+.student-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e293b;
+}
+
+.student-avatar {
+    width: 33px;
+    height: 33px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e0e7ff;
+    color: #4338ca;
+    font-weight: 700;
+}
+
+.email-cell {
+    color: #64748b !important;
+}
+
+.course-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.table-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.edit-btn {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    opacity: 0.75;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px !important;
+    color: #94a3b8 !important;
+}
+
+/* ---------- Loading and errors ---------- */
+
+.loading-state {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #e0e7ff;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        padding: 25px 22px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 13px 18px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .brand {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .sidebar-label,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .nav-item {
+        margin: 0;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .nav-icon {
+        font-size: 16px;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .topbar {
+        padding-bottom: 17px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .admin-badge {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .page-intro {
+        margin: 22px 0 16px;
+        align-items: flex-start;
+    }
+
+    .page-intro h2 {
+        font-size: 19px;
+    }
+
+    .page-intro p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .refresh-btn {
+        padding: 9px 10px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .stat-card h3 {
+        font-size: 22px;
+    }
+
+    .content-card {
+        padding: 17px 13px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading {
+        margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 15px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .student-form {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .input-group input {
+        font-size: 16px;
+        padding: 13px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .table-wrapper {
+        margin: 0 -2px;
+    }
+
+    .student-table {
+        min-width: 750px;
+    }
+
+    .student-table th,
+    .student-table td {
+        padding: 12px 10px;
+    }
+
+    .footer {
+        font-size: 10px;
+    }
+}
+
+/* ---------- Very small phones ---------- */
+
+@media (max-width: 380px) {
+    .brand {
+        font-size: 16px;
+    }
+
+    .nav-item {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .main-content {
+        padding: 16px 10px;
+    }
+
+    .admin-badge {
+        font-size: 9px;
+    }
 }

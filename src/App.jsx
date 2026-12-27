@@ -2,11 +2,326 @@
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
-import './App.css'
+// import './App.css'
+
+
+// import { useEffect, useState } from "react";
+
+// import {
+//     getStudents,
+//     createStudent,
+//     updateStudent,
+//     deleteStudent
+// } from "./api";
+
+// import "./App.css";
+
+// function App() {
+
+//     const [students, setStudents] = useState([]);
+
+//     const [formData, setFormData] = useState({
+//         name: "",
+//         email: "",
+//         age: "",
+//         course: ""
+//     });
+
+//     const [editingId, setEditingId] = useState(null);
+
+//     const [loading, setLoading] = useState(false);
+
+//     const [error, setError] = useState("");
+
+//     // Get students from Django API
+//     const fetchStudents = async () => {
+
+//         try {
+
+//             setLoading(true);
+//             setError("");
+
+//             const data = await getStudents();
+
+//             setStudents(data);
+
+//         } catch (error) {
+
+//             console.error(error);
+
+//             setError("Unable to load students. Check the Django server.");
+
+//         } finally {
+
+//             setLoading(false);
+
+//         }
+//     };
+
+//     // Load students when React page opens
+//     useEffect(() => {
+
+//         fetchStudents();
+
+//     }, []);
+
+//     // Handle form input changes
+//     const handleChange = (event) => {
+
+//         const { name, value } = event.target;
+
+//         setFormData({
+//             ...formData,
+//             [name]: value
+//         });
+//     };
+
+//     // Clear form
+//     const resetForm = () => {
+
+//         setFormData({
+//             name: "",
+//             email: "",
+//             age: "",
+//             course: ""
+//         });
+
+//         setEditingId(null);
+//     };
+
+//     // Add or update student
+//     const handleSubmit = async (event) => {
+
+//         event.preventDefault();
+
+//         try {
+
+//             setError("");
+
+//             const studentData = {
+//                 ...formData,
+//                 age: Number(formData.age)
+//             };
+
+//             if (editingId) {
+
+//                 await updateStudent(editingId, studentData);
+
+//                 alert("Student updated successfully!");
+
+//             } else {
+
+//                 await createStudent(studentData);
+
+//                 alert("Student added successfully!");
+
+//             }
+
+//             resetForm();
+
+//             await fetchStudents();
+
+//         } catch (error) {
+
+//             console.error(error);
+
+//             setError(
+//                 JSON.stringify(error.response?.data || "Something went wrong")
+//             );
+
+//         }
+//     };
+
+//     // Edit student
+//     const handleEdit = (student) => {
+
+//         setFormData({
+//             name: student.name,
+//             email: student.email,
+//             age: student.age,
+//             course: student.course
+//         });
+
+//         setEditingId(student.id);
+//     };
+
+//     // Delete student
+//     const handleDelete = async (id) => {
+
+//         const confirmDelete = window.confirm(
+//             "Are you sure you want to delete this student?"
+//         );
+
+//         if (!confirmDelete) return;
+
+//         try {
+
+//             await deleteStudent(id);
+
+//             alert("Student deleted successfully!");
+
+//             await fetchStudents();
+
+//         } catch (error) {
+
+//             console.error(error);
+
+//             setError("Unable to delete student.");
+
+//         }
+//     };
+
+//     return (
+
+//         <div className="container">
+
+//             <h1>College Student Management</h1>
+
+//             <h2>{editingId ? "Update Student" : "Add Student"}</h2>
+
+//             <form onSubmit={handleSubmit}>
+
+//                 <input
+//                     type="text"
+//                     name="name"
+//                     placeholder="Enter student name"
+//                     value={formData.name}
+//                     onChange={handleChange}
+//                     required
+//                 />
+
+//                 <input
+//                     type="email"
+//                     name="email"
+//                     placeholder="Enter email"
+//                     value={formData.email}
+//                     onChange={handleChange}
+//                     required
+//                 />
+
+//                 <input
+//                     type="number"
+//                     name="age"
+//                     placeholder="Enter age"
+//                     value={formData.age}
+//                     onChange={handleChange}
+//                     min="1"
+//                     required
+//                 />
+
+//                 <input
+//                     type="text"
+//                     name="course"
+//                     placeholder="Enter course"
+//                     value={formData.course}
+//                     onChange={handleChange}
+//                     required
+//                 />
+
+//                 <button type="submit">
+//                     {editingId ? "Update Student" : "Add Student"}
+//                 </button>
+
+//                 {editingId && (
+
+//                     <button
+//                         type="button"
+//                         className="cancel-btn"
+//                         onClick={resetForm}
+//                     >
+//                         Cancel
+//                     </button>
+
+//                 )}
+
+//             </form>
+
+//             {error && <p className="error">{error}</p>}
+
+//             <h2>Student List</h2>
+
+//             {loading ? (
+
+//                 <p>Loading students...</p>
+
+//             ) : (
+
+//                 <table>
+
+//                     <thead>
+
+//                         <tr>
+//                             <th>ID</th>
+//                             <th>Name</th>
+//                             <th>Email</th>
+//                             <th>Age</th>
+//                             <th>Course</th>
+//                             <th>Actions</th>
+//                         </tr>
+
+//                     </thead>
+
+//                     <tbody>
+
+//                         {students.map((student) => (
+
+//                             <tr key={student.id}>
+
+//                                 <td>{student.id}</td>
+
+//                                 <td>{student.name}</td>
+
+//                                 <td>{student.email}</td>
+
+//                                 <td>{student.age}</td>
+
+//                                 <td>{student.course}</td>
+
+//                                 <td>
+
+//                                     <button
+//                                         onClick={() => handleEdit(student)}
+//                                     >
+//                                         Edit
+//                                     </button>
+
+//                                     <button
+//                                         className="delete-btn"
+//                                         onClick={() => handleDelete(student.id)}
+//                                     >
+//                                         Delete
+//                                     </button>
+
+//                                 </td>
+
+//                             </tr>
+
+//                         ))}
+
+//                         {students.length === 0 && !loading && (
+
+//                             <tr>
+//                                 <td colSpan="6">No students found.</td>
+//                             </tr>
+
+//                         )}
+
+//                     </tbody>
+
+//                 </table>
+
+//             )}
+
+//         </div>
+
+//     );
+// }
+
+// export default App;
+
 
 
 import { useEffect, useState } from "react";
-
 import {
     getStudents,
     createStudent,
@@ -17,7 +332,6 @@ import {
 import "./App.css";
 
 function App() {
-
     const [students, setStudents] = useState([]);
 
     const [formData, setFormData] = useState({
@@ -28,57 +342,42 @@ function App() {
     });
 
     const [editingId, setEditingId] = useState(null);
-
     const [loading, setLoading] = useState(false);
-
     const [error, setError] = useState("");
 
-    // Get students from Django API
+    // Fetch students from Django API
     const fetchStudents = async () => {
-
         try {
-
             setLoading(true);
             setError("");
 
             const data = await getStudents();
-
             setStudents(data);
-
         } catch (error) {
-
             console.error(error);
-
-            setError("Unable to load students. Check the Django server.");
-
+            setError("Unable to load students. Please try again.");
         } finally {
-
             setLoading(false);
-
         }
     };
 
-    // Load students when React page opens
+    // Load students when page opens
     useEffect(() => {
-
         fetchStudents();
-
     }, []);
 
-    // Handle form input changes
+    // Handle form changes
     const handleChange = (event) => {
-
         const { name, value } = event.target;
 
-        setFormData({
-            ...formData,
+        setFormData((previous) => ({
+            ...previous,
             [name]: value
-        });
+        }));
     };
 
-    // Clear form
+    // Reset form
     const resetForm = () => {
-
         setFormData({
             name: "",
             email: "",
@@ -91,11 +390,9 @@ function App() {
 
     // Add or update student
     const handleSubmit = async (event) => {
-
         event.preventDefault();
 
         try {
-
             setError("");
 
             const studentData = {
@@ -103,38 +400,27 @@ function App() {
                 age: Number(formData.age)
             };
 
-            if (editingId) {
-
+            if (editingId !== null) {
                 await updateStudent(editingId, studentData);
-
-                alert("Student updated successfully!");
-
             } else {
-
                 await createStudent(studentData);
-
-                alert("Student added successfully!");
-
             }
 
             resetForm();
-
             await fetchStudents();
-
         } catch (error) {
-
             console.error(error);
 
             setError(
-                JSON.stringify(error.response?.data || "Something went wrong")
+                JSON.stringify(
+                    error.response?.data || "Something went wrong."
+                )
             );
-
         }
     };
 
     // Edit student
     const handleEdit = (student) => {
-
         setFormData({
             name: student.name,
             email: student.email,
@@ -143,11 +429,15 @@ function App() {
         });
 
         setEditingId(student.id);
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     };
 
     // Delete student
     const handleDelete = async (id) => {
-
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this student?"
         );
@@ -155,165 +445,320 @@ function App() {
         if (!confirmDelete) return;
 
         try {
-
+            setError("");
             await deleteStudent(id);
-
-            alert("Student deleted successfully!");
-
             await fetchStudents();
-
         } catch (error) {
-
             console.error(error);
-
             setError("Unable to delete student.");
-
         }
     };
 
     return (
+        <div className="dashboard">
 
-        <div className="container">
+            {/* Sidebar */}
+            <aside className="sidebar">
+                <div className="brand">
+                    <div className="brand-icon">C</div>
+                    <span>Campus<span className="brand-light">Desk</span></span>
+                </div>
 
-            <h1>College Student Management</h1>
+                <div className="sidebar-label">MENU</div>
 
-            <h2>{editingId ? "Update Student" : "Add Student"}</h2>
+                <div className="nav-item active">
+                    <span className="nav-icon">▦</span>
+                    Dashboard
+                </div>
 
-            <form onSubmit={handleSubmit}>
+                <div className="nav-item">
+                    <span className="nav-icon">♙</span>
+                    Students
+                </div>
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter student name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                />
+                <div className="sidebar-footer">
+                    <div className="profile-avatar">A</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </aside>
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                />
+            {/* Main content */}
+            <main className="main-content">
 
-                <input
-                    type="number"
-                    name="age"
-                    placeholder="Enter age"
-                    value={formData.age}
-                    onChange={handleChange}
-                    min="1"
-                    required
-                />
+                <header className="topbar">
+                    <div>
+                        <p className="welcome-text">WELCOME BACK</p>
+                        <h1>Dashboard</h1>
+                    </div>
 
-                <input
-                    type="text"
-                    name="course"
-                    placeholder="Enter course"
-                    value={formData.course}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="topbar-right">
+                        <div className="admin-badge">
+                            <span className="online-dot"></span>
+                            Admin Panel
+                        </div>
+                    </div>
+                </header>
 
-                <button type="submit">
-                    {editingId ? "Update Student" : "Add Student"}
-                </button>
-
-                {editingId && (
+                {/* Introduction */}
+                <section className="page-intro">
+                    <div>
+                        <h2>Student Management</h2>
+                        <p>Manage and organize your college student records.</p>
+                    </div>
 
                     <button
-                        type="button"
-                        className="cancel-btn"
-                        onClick={resetForm}
+                        className="refresh-btn"
+                        onClick={fetchStudents}
+                        disabled={loading}
                     >
-                        Cancel
+                        ↻ Refresh
                     </button>
+                </section>
 
-                )}
+                {/* Summary cards */}
+                <section className="stats-grid">
 
-            </form>
+                    <div className="stat-card">
+                        <div className="stat-icon blue-icon">♙</div>
+                        <div>
+                            <p>Total Students</p>
+                            <h3>{students.length}</h3>
+                            <small>Registered students</small>
+                        </div>
+                    </div>
 
-            {error && <p className="error">{error}</p>}
+                    <div className="stat-card">
+                        <div className="stat-icon purple-icon">▤</div>
+                        <div>
+                            <p>Total Courses</p>
+                            <h3>
+                                {new Set(
+                                    students.map((student) =>
+                                        student.course.toLowerCase()
+                                    )
+                                ).size}
+                            </h3>
+                            <small>Unique courses</small>
+                        </div>
+                    </div>
 
-            <h2>Student List</h2>
+                    <div className="stat-card">
+                        <div className="stat-icon green-icon">✓</div>
+                        <div>
+                            <p>Average Age</p>
+                            <h3>
+                                {students.length
+                                    ? (
+                                        students.reduce(
+                                            (total, student) =>
+                                                total + Number(student.age),
+                                            0
+                                        ) / students.length
+                                    ).toFixed(1)
+                                    : "0"}
+                            </h3>
+                            <small>Years</small>
+                        </div>
+                    </div>
 
-            {loading ? (
+                </section>
 
-                <p>Loading students...</p>
+                {/* Add student form */}
+                <section className="content-card">
 
-            ) : (
+                    <div className="section-heading">
+                        <div>
+                            <h2>{editingId !== null ? "Update Student" : "Add New Student"}</h2>
+                            <p>
+                                {editingId !== null
+                                    ? "Update the selected student's information."
+                                    : "Enter student details to register a new student."}
+                            </p>
+                        </div>
 
-                <table>
+                        <div className="section-icon">＋</div>
+                    </div>
 
-                    <thead>
+                    <form onSubmit={handleSubmit} className="student-form">
 
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Age</th>
-                            <th>Course</th>
-                            <th>Actions</th>
-                        </tr>
+                        <div className="input-group">
+                            <label>Student Name</label>
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Enter full name"
+                                value={formData.name}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
 
-                    </thead>
+                        <div className="input-group">
+                            <label>Email Address</label>
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter email address"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
 
-                    <tbody>
+                        <div className="input-group">
+                            <label>Age</label>
+                            <input
+                                type="number"
+                                name="age"
+                                placeholder="Enter age"
+                                value={formData.age}
+                                onChange={handleChange}
+                                min="1"
+                                required
+                            />
+                        </div>
 
-                        {students.map((student) => (
+                        <div className="input-group">
+                            <label>Course</label>
+                            <input
+                                type="text"
+                                name="course"
+                                placeholder="Enter course"
+                                value={formData.course}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
 
-                            <tr key={student.id}>
+                        <div className="form-actions">
+                            <button type="submit" className="primary-btn">
+                                {editingId !== null ? "Save Changes" : "+ Add Student"}
+                            </button>
 
-                                <td>{student.id}</td>
+                            {editingId !== null && (
+                                <button
+                                    type="button"
+                                    className="secondary-btn"
+                                    onClick={resetForm}
+                                >
+                                    Cancel
+                                </button>
+                            )}
+                        </div>
 
-                                <td>{student.name}</td>
+                    </form>
+                </section>
 
-                                <td>{student.email}</td>
+                {/* Student table */}
+                <section className="content-card table-card">
 
-                                <td>{student.age}</td>
+                    <div className="section-heading">
+                        <div>
+                            <h2>All Students</h2>
+                            <p>View and manage registered students.</p>
+                        </div>
 
-                                <td>{student.course}</td>
+                        <span className="record-count">
+                            {students.length} Records
+                        </span>
+                    </div>
 
-                                <td>
+                    {error && (
+                        <div className="error-message">
+                            {error}
+                        </div>
+                    )}
 
-                                    <button
-                                        onClick={() => handleEdit(student)}
-                                    >
-                                        Edit
-                                    </button>
+                    {loading ? (
+                        <div className="loading-state">
+                            <div className="spinner"></div>
+                            Loading students...
+                        </div>
+                    ) : (
+                        <div className="table-wrapper">
+                            <table className="student-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>STUDENT</th>
+                                        <th>EMAIL ADDRESS</th>
+                                        <th>AGE</th>
+                                        <th>COURSE</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
 
-                                    <button
-                                        className="delete-btn"
-                                        onClick={() => handleDelete(student.id)}
-                                    >
-                                        Delete
-                                    </button>
+                                <tbody>
+                                    {students.map((student) => (
+                                        <tr key={student.id}>
+                                            <td className="student-id">
+                                                #{student.id}
+                                            </td>
 
-                                </td>
+                                            <td>
+                                                <div className="student-name">
+                                                    <div className="student-avatar">
+                                                        {student.name.charAt(0).toUpperCase()}
+                                                    </div>
+                                                    <strong>{student.name}</strong>
+                                                </div>
+                                            </td>
 
-                            </tr>
+                                            <td className="email-cell">
+                                                {student.email}
+                                            </td>
 
-                        ))}
+                                            <td>{student.age} yrs</td>
 
-                        {students.length === 0 && !loading && (
+                                            <td>
+                                                <span className="course-badge">
+                                                    {student.course}
+                                                </span>
+                                            </td>
 
-                            <tr>
-                                <td colSpan="6">No students found.</td>
-                            </tr>
+                                            <td>
+                                                <div className="table-actions">
+                                                    <button
+                                                        className="edit-btn"
+                                                        onClick={() => handleEdit(student)}
+                                                    >
+                                                        Edit
+                                                    </button>
 
-                        )}
+                                                    <button
+                                                        className="delete-btn"
+                                                        onClick={() => handleDelete(student.id)}
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
 
-                    </tbody>
+                                    {students.length === 0 && (
+                                        <tr>
+                                            <td colSpan="6" className="empty-state">
+                                                No students found.
+                                            </td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
 
-                </table>
+                </section>
 
-            )}
+                <footer className="footer">
+                    College Student Management Dashboard
+                </footer>
 
+            </main>
         </div>
-
     );
 }
 
